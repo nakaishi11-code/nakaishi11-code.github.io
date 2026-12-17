@@ -258,10 +258,22 @@ footer{margin-top:6px}
 .dv-kakin{display:inline-block;background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;line-height:1.5;margin-left:8px;vertical-align:middle}
 /* ===== 新着順デフォルト・NEW整列 ===== */
 .newbadge{font-size:10.5px;padding:3px 9px 4px;letter-spacing:.08em}
+/* ===== ページ切り替えメニュー（非ゲーム版と同じ形・3ページ共通） ===== */
+.pagenav{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
+.pagenav a,.pagenav .current{display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:800;font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;line-height:1.3;text-decoration:none;box-shadow:var(--shadow)}
+.pagenav a{background:var(--surface);border:1.5px solid var(--line);color:var(--teal-deep)}
+.pagenav a:active{opacity:.75}
+.pagenav .current{background:var(--accent);border:1.5px solid var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.pagenav .current{color:#06231e}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="pagenav" id="pageNav" aria-label="ページ切り替え">
+    <span class="current" aria-current="page">1｜ゲーム高額獲得案件</span>
+    <a target="_top" href="https://nakaishi11-code.github.io/game/score/">2｜ゲーム 点数版（お宝爆益スコア）</a>
+    <a target="_top" href="https://nakaishi11-code.github.io/game/score-nongame/">3｜非ゲーム 点数版（お宝爆益スコア）</a>
+  </nav>
   <header class="hero" id="heroHdr">
     <h1>ゲーム高額獲得案件</h1>
     <div class="meta-row">
@@ -415,6 +427,7 @@ function detailHTML(x){
 var listScrollY=0;
 function setListVisible(v){
   var d=v?"":"none";
+  document.getElementById("pageNav").style.display=d;
   document.getElementById("heroHdr").style.display=d;
   document.getElementById("toolbar").style.display=d;
   document.getElementById("listView").style.display=d;
