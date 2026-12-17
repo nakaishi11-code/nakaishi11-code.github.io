@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ゲーム案件 点数版（お宝爆益スコア）</title>
+<style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem;}
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));}
+
+:root {
+--bg: #f2f4f7;
+--surface: #ffffff;
+--surface-2: #eef1f5;
+--ink: #1c2430;
+--ink-soft: #5a6572;
+--line: #d9dee6;
+--accent: #e8590c;
+--accent-soft: #fff1e8;
+--gold: #b8860b;
+--gold-soft: #fdf6e0;
+--teal: #0b7285;
+--teal-soft: #e6f6f9;
+--link: #1971c2;
+--shadow: 0 1px 3px rgba(20, 30, 45,.08);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #12161c;
+--surface: #1b212b;
+--surface-2: #232b37;
+--ink: #eef2f7;
+--ink-soft: #a5b0bf;
+--line: #333e4d;
+--accent: #ffa94d;
+--accent-soft: #3a2a1a;
+--gold: #ffd43b;
+--gold-soft: #38300f;
+--teal: #66d9e8;
+--teal-soft: #17363c;
+--link: #74c0fc;
+--shadow: 0 1px 3px rgba(0, 0, 0,.4);
+}
+}
+* { box-sizing: border-box;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+line-height: 1.5;
+-webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 40px;}
+
+.backlink {
+display: inline-flex; align-items: center; gap: 6px;
+min-height: 40px; padding: 6px 14px;
+background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+color: var(--link); text-decoration: none; font-size:.9rem; font-weight: 600;
+box-shadow: var(--shadow);
+}
+.backlink:active { background: var(--surface-2);}
+
+h1 { font-size: 1.45rem; margin: 18px 0 4px; letter-spacing:.01em;}
+.sub { color: var(--ink-soft); font-size:.88rem; margin: 0 0 6px;}
+.legend {
+background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+padding: 10px 14px; font-size:.85rem; color: var(--ink-soft);
+margin: 12px 0 20px; box-shadow: var(--shadow);
+}
+.legend strong { color: var(--ink);}
+
+h2 {
+font-size: 1.05rem; margin: 26px 0 10px;
+display: flex; align-items: baseline; gap: 8px;
+}
+h2.count { font-size:.82rem; color: var(--ink-soft); font-weight: 400;}
+
+.list { display: flex; flex-direction: column; gap: 8px;}
+.row {
+display: flex; align-items: center; gap: 12px;
+background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+padding: 10px 14px 10px 10px; box-shadow: var(--shadow);
+}
+.row.top { border-color: var(--gold); border-width: 2px;}
+.score {
+flex: 0 0 auto; width: 64px; text-align: center;
+background: var(--accent-soft); border-radius: 10px; padding: 6px 2px 4px;
+}
+.score.num { font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.05; font-variant-numeric: tabular-nums;}
+.score.unit { font-size:.68rem; color: var(--ink-soft); letter-spacing:.08em;}
+.row.top.score { background: var(--gold-soft);}
+.row.top.score.num { color: var(--gold);}
+.score.zero { background: var(--surface-2);}
+.score.zero.num { color: var(--ink-soft);}
+.score.na { background: var(--surface-2);}
+.score.na.num { font-size:.95rem; color: var(--ink-soft); padding: 6px 0;}
+
+.main { min-width: 0; flex: 1 1 auto;}
+.rank { font-size:.75rem; color: var(--ink-soft); font-weight: 600;}
+.name { font-weight: 700; font-size: 1rem; overflow-wrap: anywhere;}
+.meta { font-size:.85rem; color: var(--ink-soft); margin-top: 1px;}
+.meta.people { color: var(--ink); font-weight: 600;}
+
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;}
+.badge {
+font-size:.74rem; font-weight: 700; border-radius: 999px; padding: 2px 9px;
+}
+.badge.stage { background: var(--teal-soft); color: var(--teal);}
+.badge.hot { background: var(--accent-soft); color: var(--accent);}
+
+footer { margin-top: 30px; font-size:.8rem; color: var(--ink-soft);}
+.purpose {
+background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 12px;
+padding: 12px 16px; font-size: 1.02rem; font-weight: 700; text-align: center;
+margin: 14px 0 4px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="https://nakaishi11-code.github.io/game/">← 1ページ目「ゲーム高額獲得案件」へ</a>
+
+<h1>ゲーム案件 点数版（お宝爆益スコア）</h1>
+<p class="sub">お宝爆益スコアの高い順（同点は人数の多い順）／2026年12月17日時点</p>
+
+<div class="purpose">
+覇王道みたいなお宝・高速・爆益案件を逃さないためのページ
+</div>
+
+<div class="legend">
+<strong>お宝爆益スコア</strong>は、実践者の実付与・収益実績・問い合わせ可否など「裏付けの強さ」を点数化したもの（最大10点）。このページには<strong>6点以上の案件だけ</strong>を載せています。人数は肯定的な声の数です。
+</div>
+
+<h2>お宝爆益スコア 6点以上 <span class="count">5件</span></h2>
+<div class="list" id="ranked"></div>
+
+<footer>
+スコアと人数は2026年12月17日時点の記録に基づきます。新しい実績が出れば順位は変わります。
+</footer>
+</div>
+
+<script>
+var ranked = [
+{ name: "覇王道", score: 9, people: "22人", badges: [{ cls: "stage", text: "Stage 2-F到達｜超大型案件（課金無 彼女全力参加）"}]},
+{ name: "聖霊伝説：最強への道", score: 8, people: "10人", badges: [{ cls: "hot", text: "【激押し】「神案件」（ふろろ）"}, { cls: "stage", text: "※課金黒字👛"}]},
+{ name: "ブレードウォー三国", score: 6, people: "12人"},
+{ name: "杖と剣の伝説", score: 6, people: "9人"},
+{ name: "Kindle本まとめ買いキャンペーン", score: 6, people: "8人"}
+];
+
+function el(tag, cls, text) {
+var e = document.createElement(tag);
+if (cls) e.className = cls;
+if (text!= null) e.textContent = text;
+return e;
+}
+
+var rankedBox = document.getElementById("ranked");
+ranked.forEach(function (item, i) {
+var row = el("div", "row" + (i === 0? " top": ""));
+var score = el("div", "score" + (item.score === 0? " zero": ""));
+score.appendChild(el("div", "num", String(item.score)));
+score.appendChild(el("div", "unit", "点"));
+row.appendChild(score);
+
+var main = el("div", "main");
+main.appendChild(el("div", "rank", (i + 1) + "位"));
+main.appendChild(el("div", "name", item.name));
+var meta = el("div", "meta");
+meta.appendChild(document.createTextNode("お宝爆益スコア " + item.score + "点 ・ "));
+meta.appendChild(el("span", "people", item.people));
+main.appendChild(meta);
+if (item.badges) {
+var badges = el("div", "badges");
+item.badges.forEach(function (b) { badges.appendChild(el("span", "badge " + b.cls, b.text));});
+main.appendChild(badges);
+}
+row.appendChild(main);
+rankedBox.appendChild(row);
+});
+</script>
+</body>
+</html>
