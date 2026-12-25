@@ -265,6 +265,17 @@ footer{margin-top:6px}
 .pagenav a:active{opacity:.75}
 .pagenav .current{background:var(--accent);border:1.5px solid var(--accent);color:#fff}
 @media(prefers-color-scheme:dark){.pagenav .current{color:#06231e}}
+/* ===== 絵文字見出し・1日の目安時間（2026-12-25） ===== */
+.t-emoji{display:flex;flex-wrap:wrap;gap:3px;line-height:1.2}
+.t-emoji span{font-size:12px;line-height:1.3;background:var(--surface2);border-radius:999px;padding:1px 6px}
+.t-daily{font-size:9px;font-weight:700;color:var(--muted);line-height:1.3;white-space:normal}
+.t-daily b{color:var(--teal-deep)}
+.dv-emoji{display:flex;flex-wrap:wrap;gap:6px}
+.dv-emoji span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.4}
+.dv-daily{font-size:13px;background:var(--surface2);border-radius:8px;padding:8px 10px}
+.dv-daily .k{font-weight:700;font-size:11.5px;color:var(--muted);display:block}
+.emoji-legend{margin-top:5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:10px;line-height:1.6;color:var(--muted)}
+.emoji-legend b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -278,7 +289,7 @@ footer{margin-top:6px}
   <header class="hero" id="heroHdr">
     <h1>ゲーム高額獲得案件</h1>
     <div class="meta-row">
-      <span class="pill">最終更新 <strong>2026年12月24日</strong></span>
+      <span class="pill">最終更新 <strong>2026年12月25日</strong></span>
       <span class="pill">掲載 <strong id="statTotal">11件</strong></span>
       <span class="pill">総合☆3.0以上 <strong id="statGood">—</strong></span>
       <span class="pill warn">評価は暫定を含む</span>
@@ -295,11 +306,12 @@ footer{margin-top:6px}
   <div class="list" id="list"></div>
   <div class="empty" id="empty" hidden>条件に合う案件がありません。検索ワードを変えてみてください。</div>
   <p class="scorenote"><b>総合の見方：</b>総合＝簡単さ・獲得ポイント数の総合評価です。簡単なほど上がります。獲得ポイント数が大きいほど上がります。人数が増えるほど点数が上がっていきます。獲得ポイント数が5,000P以下の案件は一律0.5減点しています。総合は毎日の情報判定により上がったり下がったりあり得ます。</p>
+  <p class="emoji-legend"><b>マークの意味：</b>🔥 激押し　⏰ 期限が近い　💰 金額が大きい（実績ベース10,000円以上）　💤 放置・ログイン中心で進む</p>
   </div>
 
   <div class="detailview" id="detailView" hidden></div>
 
-  <footer id="pageFooter">ゲーム高額獲得案件 ・ 2026年12月24日更新</footer>
+  <footer id="pageFooter">ゲーム高額獲得案件 ・ 2026年12月25日更新</footer>
 </div>
 
 <script>
@@ -327,6 +339,21 @@ function tagLabel(t){return t==="idle"?"放置・ログイン向き":t==="quick"
 function voicesText(x){ return (x.vtxt?x.vtxt:x.voices)+"人"; }
 var NEWNAMES={};
 var KAKIN={"聖霊伝説：最強への道":1,"ピュアスナイパー":1};
+var EMOJI={
+"ドゥームズデイ":["💤"],
+"ソウルシフト RE:BORN":["💤"],
+"ヴァイキングライズ":["💤"],
+"誰ガ為のアルケミスト ポートマスターズ":["💤"],
+"ロードモバイル":["💰"],
+"ピュアスナイパー":["💰"],
+"杖と剣の伝説":["💰"],
+"聖霊伝説：最強への道":["🔥","💰"]
+};
+var EMOJI_LABEL={"🔥":"激押し","⏰":"期限が近い","💰":"金額が大きい","💤":"放置・ログイン中心"};
+var DAILY={
+"ドゥームズデイ":"1日数分",
+"ヴァイキングライズ":"ログインだけなら1日数分"
+};
 var SHORT={
 "ドゥームズデイ":{site:"モッピー",amt:"9,360円"},
 "ソウルシフト RE:BORN":{site:"モッピー",amt:"9,080円"},
@@ -372,7 +399,7 @@ var RANK23={
 "リデンプション":[["ちょびリッチ","35,286円","Android向け"],["メルカリ","33,592円","iPhone（iOS）向け"]],
 "ヴァイキングライズ":[["ポイ活倶楽部","148,910円","Android版"],["モッピー (AppDriver)","146,159円","iPhone版"]],
 "タウンシップ":[["モッピー","36,968円","iPhone（iOS）向け"],["楽天ポイントモール","36,831円","iPhone（iOS）向け"]],
-"ドミネーションズ":[["ポイ活倶楽部","52,078円","Android向け"],["モッピー","51,055円","iPhone（iOS）向け"]],
+"ドミネーションズ":[["モッピー","51,055円","iPhone版"],["ハピタス","51,018円","iPhone版"]],
 "誰ガ為のアルケミスト ポートマスターズ":[["ハピタス","7,346円","iPhone（iOS）向け"],["ポイ活倶楽部","6,809円","iPhone（iOS）向け"]],
 "ロードモバイル":[["モッピー (GF Rewards)","489,153円","Android版"],["ハピタス (GF Rewards)","448,223円","Android版"]],
 "ピュアスナイパー":[["モッピー","18,174円","Android向け"],["ハピタス","18,158円","Android向け"]],
@@ -415,11 +442,13 @@ function detailHTML(x){
     +'<div class="bar-row"><span class="k">人数</span><span class="v">'+(x.vtxt?x.vtxt:x.voices)+'人</span></div>'
     +'</div>'
     +(tags?'<div class="tags">'+tags+'</div>':"")
+    +((EMOJI[x.n]&&EMOJI[x.n].length)?'<div class="dv-emoji" aria-label="マーク">'+EMOJI[x.n].map(function(e){return '<span>'+e+' '+EMOJI_LABEL[e]+'</span>';}).join("")+'</div>':"")
     +'<div class="dv-price"><small>金額・PT（実績ベース）<span class="os-inline"> ・ '+(OSLBL[x.n]||"OS未確認")+'</span></small><span class="amt">'+(x.price?x.price:"金額未確認")+'</span>'+(KAKIN[x.n]?'<span class="dv-kakin">※課金黒字👛</span>':"")+'<span class="dv-os">対応OS：'+(OSLBL[x.n]||"未確認")+'</span></div>'
     +(x.steps&&x.steps.length?'<div class="steps"><span class="k">獲得条件・ステップ内訳</span><ul>'+x.steps.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ul></div>':'<div class="steps"><span class="k">獲得条件・ステップ内訳</span><ul><li>ステップ未確認</li></ul></div>')
     +'<a class="pointget" target="_top" href="https://dokotoku.jp/?q='+encodeURIComponent(x.dq||x.n)+'"><span><span class="pg-main">POINT GET!</span><span class="pg-sub">広告を利用する</span></span><span class="pg-arr">›</span></a>'
     +(RANK23[x.n]?'<div class="rank23">'+RANK23[x.n].map(function(r,i){return '<div><b>'+(i+2)+'位</b> '+r[0]+' '+r[1]+'（'+r[2]+'）</div>';}).join("")+'</div>':"")
     +'<div class="period"><span class="k">目安時間</span>'+x.period+'</div>'
+    +'<div class="dv-daily"><span class="k">1日の目安時間</span>'+(DAILY[x.n]?DAILY[x.n]:"時間未確認")+'</div>'
     +'<p class="memo">'+x.memo+'</p>'
     +(x.rep?'<div class="reputation"><span class="k">評判まとめ（Xの実践者の声）</span><p>'+x.rep+'</p><div class="src">総合 ☆'+(x.o===null?"—":x.o.toFixed(1))+(x.prov?" ・ 暫定評価":"")+'</div></div>':"")
     +(x.revival?'<div class="revival"><span class="k">復活時間の目安（掲載が消えているとき）</span>'+x.revival+'</div>':"")
@@ -482,10 +511,12 @@ function render(){
       +(readMap[x.n]?'<span class="readbadge">既読</span>':"")
       +(s?'<div class="t-site">'+s.site+'</div><div class="t-price">'+s.amt+'</div><div class="t-os">'+(OSLBL[x.n]||"OS未確認")+'</div>':'<div class="t-site">実績ベース</div><div class="t-price unknown">金額未確認</div><div class="t-os">'+(OSLBL[x.n]||"OS未確認")+'</div>')
       +'<div class="t-top"><span class="t-overall">'+(x.o===null?"総合 未確認":"総合 ☆"+x.o.toFixed(1))+'</span></div>'
+      +((EMOJI[x.n]&&EMOJI[x.n].length)?'<div class="t-emoji" aria-label="マーク">'+EMOJI[x.n].map(function(e){return '<span title="'+EMOJI_LABEL[e]+'">'+e+'</span>';}).join("")+'</div>':"")
       +(x.hot?'<span class="t-hot">【激押し】</span>':"")
       +(KAKIN[x.n]?'<span class="t-kakin">※課金黒字👛</span>':"")
       +'<div class="t-voices">'+voicesText(x)+'</div>'
       +'<h3 class="t-name">'+x.n+'</h3>'
+      +(DAILY[x.n]?'<div class="t-daily">1日 <b>'+DAILY[x.n]+'</b></div>':"")
       +'<a class="t-tap" target="_top" href="https://dokotoku.jp/?q='+encodeURIComponent(x.dq||x.n)+'" aria-label="'+x.n+' をどこ得で開く">POINT GO!</a>'
       +'</article>';
   }).join("");

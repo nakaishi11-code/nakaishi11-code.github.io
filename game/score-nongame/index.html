@@ -266,6 +266,12 @@ footer{margin-top:6px}
 .pagenav.current{background:var(--accent);border:1.5px solid var(--accent);color:#fff}
 @media(prefers-color-scheme:dark){.pagenav.current{color:#06231e}}
 body{padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+/* ===== 絵文字の見出し（バッジ） ===== */
+.t-badges{font-size:12px;line-height:1.3;letter-spacing:.08em}
+.dv-badges{font-size:19px;line-height:1.3;letter-spacing:.12em}
+.t-time{font-size:9.5px;font-weight:700;color:var(--teal-deep);line-height:1.3}
+.badgenote{margin-top:5px;background:var(--surface2);border-radius:8px;padding:5px 8px;font-size:10px;line-height:1.6;color:var(--muted)}
+.badgenote b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -279,7 +285,7 @@ body{padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 
 <header class="hero" id="heroHdr">
 <h1>非ゲーム案件 点数版</h1>
 <div class="meta-row">
-<span class="pill">最終更新 <strong>2026年12月24日</strong></span>
+<span class="pill">最終更新 <strong>2026年12月25日</strong></span>
 <span class="pill">掲載 <strong id="statTotal">2件</strong></span>
 <span class="pill">お宝爆益スコア <strong>6点以上のみ</strong></span>
 <span class="pill warn">評価は暫定を含む</span>
@@ -296,18 +302,34 @@ body{padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 
 <div class="list" id="list"></div>
 <div class="empty" id="empty" hidden>条件に合う案件がありません。検索ワードを変えてみてください。</div>
 <p class="scorenote"><b>お宝爆益スコアの見方：</b>実績の裏付けが強い非ゲーム案件を逃さないための点数です。実践者の実付与・収益実績・問い合わせ可否など「裏付けの強さ」を点数化したもの（最大10点）で、このページには<b>6点以上の案件だけ</b>を載せています。人数は肯定的な声の数です。並びはスコアの高い順（同点は人数の多い順）です。</p>
+<p class="badgenote"><b>絵文字の見出しの見方：</b>🔥＝激押し（実践者の【激押し】の声がある案件）／⏰＝期限が近い（1週間以内）／💰＝金額が大きい（実績ベースで1万円以上）／💤＝放置・ログイン中心で進む案件。記録で確認できた案件にだけ付き、1案件に最大2つまでです。</p>
 </div>
 
 <div class="detailview" id="detailView" hidden></div>
 
-<footer id="pageFooter">非ゲーム案件 点数版（お宝爆益スコア） ・ 2026年12月24日更新<br>スコアと人数は2026年12月21日時点の記録に基づきます。新しい実績が出れば順位は変わります。</footer>
+<footer id="pageFooter">非ゲーム案件 点数版（お宝爆益スコア） ・ 2026年12月25日更新<br>スコアと人数は2026年12月21日時点の記録に基づきます。新しい実績が出れば順位は変わります。</footer>
 </div>
 
 <script>
+/* badges: 記録で確認できたものだけを付ける（優先順 🔥→⏰→💰→💤、最大2つ）
+   hot=【激押し】記録あり / deadline=期限(YYYY-MM-DD) / amount=実績ベース金額(円) / idle=放置・ログイン中心の記録あり
+   minutes=1日の目安時間（分、記録がある案件のみ） */
 var DATA=[
 {n:"Kindle本まとめ買いキャンペーン",score:6,people:8},
 {n:"オリパワン",score:6,people:3}
 ];
+var TODAY="2026-12-25", DEADLINE_LIMIT="2027-01-01";
+function badgesOf(x){
+var b=[];
+if(x.hot) b.push("🔥");
+if(x.deadline && x.deadline>=TODAY && x.deadline<=DEADLINE_LIMIT) b.push("⏰");
+if(typeof x.amount==="number" && x.amount>=10000) b.push("💰");
+if(x.idle) b.push("💤");
+return b.slice(0,2);
+}
+function timeText(x){
+return (typeof x.minutes==="number") ? "1日 約"+x.minutes+"分" : "時間未確認";
+}
 var listEl=document.getElementById("list"), countEl=document.getElementById("count"), emptyEl=document.getElementById("empty"), detailViewEl=document.getElementById("detailView");
 var sortMode="score";
 function sortedRows(rows){
@@ -328,13 +350,15 @@ for(var i=0;i<all.length;i++){ if(all[i].n===x.n) return i+1;}
 return 0;
 }
 function detailHTML(x){
+var bd=badgesOf(x);
 return '<button class="backbtn" id="dBack" type="button">← 一覧に戻る</button>'
 +'<div class="dv-card">'
-+'<h2 class="dv-name">'+x.n+'</h2>'
++'<h2 class="dv-name">'+x.n+(bd.length?' <span class="dv-badges" aria-hidden="true">'+bd.join("")+'</span>':'')+'</h2>'
 +'<div class="bars">'
 +'<div class="bar-row"><span class="k">お宝爆益スコア</span><span class="v">'+x.score+'点（最大10点）</span></div>'
 +'<div class="bar-row"><span class="k">順位</span><span class="v">'+rankOf(x)+'位</span></div>'
 +'<div class="bar-row"><span class="k">人数（肯定的な声）</span><span class="v">'+x.people+'人</span></div>'
++'<div class="bar-row"><span class="k">1日の目安時間</span><span class="v">'+timeText(x)+'</span></div>'
 +'</div>'
 +'<div class="dv-price"><small>お宝爆益スコア</small><span class="amt">'+x.score+'点</span></div>'
 +'<div class="reputation"><span class="k">お宝爆益スコアについて</span><p>実践者の実付与・収益実績・問い合わせ可否など「裏付けの強さ」を点数化したもの（最大10点）。このページには6点以上の案件だけを載せています。人数は肯定的な声の数です。</p><div class="src">2026年12月21日時点の記録に基づきます</div></div>'
@@ -373,11 +397,14 @@ rows=sortedRows(rows);
 countEl.textContent=rows.length+"件を表示中（全"+DATA.length+"件）・タイルをタップで詳細";
 emptyEl.hidden=rows.length>0;
 listEl.innerHTML=rows.map(function(x){
+var bd=badgesOf(x);
 return '<article class="tile" data-name="'+x.n+'" role="button" tabindex="0" aria-label="'+x.n+' の詳細を開く">'
 +'<div class="t-site">お宝爆益スコア</div><div class="t-price">'+x.score+'点</div>'
++(bd.length?'<div class="t-badges" aria-hidden="true">'+bd.join("")+'</div>':'')
 +'<div class="t-top"><span class="t-overall">'+rankOf(x)+'位</span></div>'
 +'<div class="t-voices">'+x.people+'人</div>'
 +'<h3 class="t-name">'+x.n+'</h3>'
++(typeof x.minutes==="number"?'<div class="t-time">'+timeText(x)+'</div>':'')
 +'<span class="t-tap">詳細を見る</span>'
 +'</article>';
 }).join("");

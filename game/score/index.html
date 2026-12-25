@@ -267,6 +267,11 @@ footer{margin-top:6px}
 @media(prefers-color-scheme:dark){.pagenav.current{color:#06231e}}
 /* ===== 点数版：Stageバッジ（1ページ目と同じピル形） ===== */
 .t-stage{align-self:flex-start;background:var(--chip);color:var(--teal-deep);font-size:9px;font-weight:800;border-radius:999px;padding:1px 7px;line-height:1.5}
+/* ===== 絵文字の見出し（🔥激押し／⏰期限が近い／💰金額が大きい／💤放置・ログイン中心） ===== */
+.t-marks{font-size:13px;line-height:1.3;letter-spacing:.12em}
+.t-time{font-size:9px;font-weight:700;color:var(--teal-deep);line-height:1.3}
+.d-marks{display:flex;flex-wrap:wrap;gap:6px}
+.d-mark{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800;line-height:1.4}
 </style>
 </head>
 <body>
@@ -280,7 +285,7 @@ footer{margin-top:6px}
 <header class="hero" id="heroHdr">
 <h1>ゲーム案件 点数版（お宝爆益スコア）</h1>
 <div class="meta-row">
-<span class="pill">最終更新 <strong>2026年12月24日</strong></span>
+<span class="pill">最終更新 <strong>2026年12月25日</strong></span>
 <span class="pill">掲載 <strong>6件</strong></span>
 <span class="pill">スコア <strong>6点以上</strong>のみ</span>
 <span class="pill warn">評価は暫定を含む</span>
@@ -296,23 +301,47 @@ footer{margin-top:6px}
 <p class="count" id="count"></p>
 <div class="list" id="list"></div>
 <div class="empty" id="empty" hidden>条件に合う案件がありません。検索ワードを変えてみてください。</div>
-<p class="scorenote"><b>このページの目的：</b>覇王道みたいなお宝・高速・爆益案件を逃さないためのページです。<b>お宝爆益スコア</b>は、実践者の実付与・収益実績・問い合わせ可否など「裏付けの強さ」を点数化したもの（最大10点）。このページには<b>6点以上の案件だけ</b>を載せています。人数は肯定的な声の数です。スコアと人数は2026年12月19日時点の記録に基づきます。新しい実績が出れば順位は変わります。</p>
+<p class="scorenote"><b>このページの目的：</b>覇王道みたいなお宝・高速・爆益案件を逃さないためのページです。<b>お宝爆益スコア</b>は、実践者の実付与・収益実績・問い合わせ可否など「裏付けの強さ」を点数化したもの（最大10点）。このページには<b>6点以上の案件だけ</b>を載せています。人数は肯定的な声の数です。スコアと人数は2026年12月19日時点の記録に基づきます。新しい実績が出れば順位は変わります。<br><b>絵文字の見出し：</b>🔥激押し／⏰期限が近い（7日以内）／💰金額が大きい（実績ベース10,000円以上）／💤放置・ログイン中心で進む。基準に当てはまる案件にだけ、最大2つまで付けています。各案件の詳細には「1日の目安時間」も載せています（記録がない案件は「時間未確認」）。</p>
 </div>
 
 <div class="detailview" id="detailView" hidden></div>
 
-<footer id="pageFooter">ゲーム案件 点数版（お宝爆益スコア） ・ 2026年12月24日更新</footer>
+<footer id="pageFooter">ゲーム案件 点数版（お宝爆益スコア） ・ 2026年12月25日更新</footer>
 </div>
 
 <script>
 var DATA=[
-{n:"覇王道",score:9,people:22,badges:[{type:"stage",short:"Stage 2-F到達",full:"Stage 2-F到達｜超大型案件（課金無 彼女全力参加）"}]},
-{n:"ブレードウォー三国",score:8,people:13,badges:[]},
-{n:"聖霊伝説：最強への道",score:8,people:12,badges:[{type:"hot",short:"",full:"「神案件」（ふろろ）"},{type:"kakin",short:"※課金黒字👛",full:"※課金黒字👛"}]},
-{n:"ダックサバイバー",score:7,people:22,badges:[]},
-{n:"杖と剣の伝説",score:6,people:11,badges:[]},
-{n:"Kindle本まとめ買いキャンペーン",score:6,people:8,badges:[]}
+{n:"覇王道",score:9,people:22,marks:[],time:null,badges:[{type:"stage",short:"Stage 2-F到達",full:"Stage 2-F到達｜超大型案件（課金無 彼女全力参加）"}]},
+{n:"ブレードウォー三国",score:8,people:13,marks:[],time:null,badges:[]},
+{n:"聖霊伝説：最強への道",score:8,people:12,marks:["fire"],time:null,badges:[{type:"hot",short:"",full:"「神案件」（ふろろ）"},{type:"kakin",short:"※課金黒字👛",full:"※課金黒字👛"}]},
+{n:"ダックサバイバー",score:7,people:22,marks:[],time:null,badges:[]},
+{n:"杖と剣の伝説",score:6,people:11,marks:[],time:null,badges:[]},
+{n:"Kindle本まとめ買いキャンペーン",score:6,people:8,marks:[],time:null,badges:[]}
 ];
+/* 絵文字の見出し：優先順 🔥→⏰→💰→💤、1案件に最大2つ。基準に合う案件だけ marks に入れる */
+var MARK_DEFS=[
+{key:"fire",emoji:"🔥",label:"激押し"},
+{key:"clock",emoji:"⏰",label:"期限が近い"},
+{key:"money",emoji:"💰",label:"金額が大きい"},
+{key:"sleep",emoji:"💤",label:"放置・ログイン中心"}
+];
+function sortedMarks(x){
+var out=[];
+for(var i=0;i<MARK_DEFS.length;i++){
+if(x.marks && x.marks.indexOf(MARK_DEFS[i].key)!==-1) out.push(MARK_DEFS[i]);
+}
+return out.slice(0,2);
+}
+function marksTile(x){
+var ms=sortedMarks(x);
+if(!ms.length) return "";
+return '<div class="t-marks" aria-label="見出し：'+ms.map(function(m){return m.label;}).join("、")+'">'+ms.map(function(m){return m.emoji;}).join("")+'</div>';
+}
+function marksDetail(x){
+var ms=sortedMarks(x);
+if(!ms.length) return "";
+return '<div class="d-marks">'+ms.map(function(m){return '<span class="d-mark">'+m.emoji+" "+m.label+'</span>';}).join("")+'</div>';
+}
 var listEl=document.getElementById("list"), countEl=document.getElementById("count"), emptyEl=document.getElementById("empty"), detailViewEl=document.getElementById("detailView");
 var sortMode="score";
 function rankOf(x){ return DATA.indexOf(x)+1;}
@@ -335,7 +364,9 @@ return '<button class="backbtn" id="dBack" type="button">← 一覧に戻る</bu
 +'<div class="bar-row"><span class="k">順位</span><span class="v">'+rankOf(x)+'位</span></div>'
 +'<div class="bar-row"><span class="k">お宝爆益スコア</span><span class="v">'+x.score+'点（最大10点）</span></div>'
 +'<div class="bar-row"><span class="k">人数（肯定的な声）</span><span class="v">'+x.people+'人</span></div>'
++'<div class="bar-row"><span class="k">1日の目安時間</span><span class="v">'+(x.time?x.time:"時間未確認")+'</span></div>'
 +'</div>'
++marksDetail(x)
 +(tags?'<div class="tags">'+tags+'</div>':"")
 +'<div class="dv-price"><small>お宝爆益スコア（裏付けの強さ・最大10点）</small><span class="amt">'+x.score+'点</span></div>'
 +(x.badges.length?'<div class="steps"><span class="k">注目の根拠</span><ul>'+x.badges.map(function(b){return '<li>'+b.full+'</li>';}).join("")+'</ul></div>':"")
@@ -387,8 +418,10 @@ listEl.innerHTML=rows.map(function(x){
 return '<article class="tile" data-name="'+x.n+'" role="button" tabindex="0" aria-label="'+x.n+' の詳細を開く">'
 +'<div class="t-site">お宝爆益スコア</div><div class="t-price">'+x.score+'点</div>'
 +'<div class="t-top"><span class="t-overall">'+rankOf(x)+'位</span></div>'
++marksTile(x)
 +x.badges.map(badgeTile).join("")
 +'<div class="t-voices">'+x.people+'人</div>'
++(x.time?'<div class="t-time">1日 '+x.time+'</div>':"")
 +'<h3 class="t-name">'+x.n+'</h3>'
 +'<span class="t-tap">くわしく見る</span>'
 +'</article>';
