@@ -282,7 +282,7 @@ footer{margin-top:6px}
 <header class="hero" id="heroHdr">
 <h1>非ゲーム高額獲得案件</h1>
 <div class="meta-row">
-<span class="pill">最終更新 <strong>2026年12月26日</strong></span>
+<span class="pill">最終更新 <strong>2026年12月27日</strong></span>
 <span class="pill">掲載 <strong id="statTotal">3件</strong></span>
 <span class="pill">総合☆3.0以上 <strong id="statGood">—</strong></span>
 <span class="pill warn">評価は暫定を含む</span>
@@ -306,12 +306,12 @@ footer{margin-top:6px}
 
 <div class="detailview" id="detailView" hidden></div>
 
-<footer id="pageFooter">非ゲーム高額獲得案件 ・ 2026年12月26日更新</footer>
+<footer id="pageFooter">非ゲーム高額獲得案件 ・ 2026年12月27日更新</footer>
 </div>
 
 <script>
 var DATA=[
-{n:"Kindle本まとめ買いキャンペーン（Amazon）",dq:"Kindle本まとめ買いキャンペーン",o:3.0,d:3.0,v:2.5,rec:3.0,voices:8,prov:false,price:"実績最大 2,118円 黒字",amountSort:2118,alert:"本日 12/17 23:59まで（第1週）",deadline:"第1週は本日2026-12-17 23:59で終了です。エントリーと購入の順序を公式ページで確認してから進めてください。",steps:["対象の<b>Kindle本15冊</b>を順に購入するだけ","<b>還元90%〜の本</b> × まとめ買い<b>最大15%還元</b>を組み合わせる","第1週の期限は<b>2026-12-17 23:59</b>まで"],period:"即日（購入手続きのみ）",memo:"対象のKindle本15冊の購入で、還元90%〜の本とまとめ買い最大15%還元を組み合わせる案件。実績最大で2,118円黒字。",rep:"参加・完了報告は8人。実績は kojiki_n が15冊24,912円→27,030ptで黒字2,118円、koeda_dpoint が2,063円黒字、akira_poikatsu が1,810円黒字。Rule 2スコア6点。",tags:[]},
+{n:"Kindle本まとめ買いキャンペーン（Amazon）",dq:"Kindle本まとめ買いキャンペーン",o:3.0,d:3.0,v:2.5,rec:3.0,voices:8,prov:false,price:"実績最大 2,118円 黒字",amountSort:2118,alert:"今週分は12/31 23:59まで（第3週）",deadline:"今は第3週（12/25〜12/31 23:59）です。キャンペーンは2027-01-14まで。エントリーは週ごとに必要なので、購入前に公式ページでエントリーと対象本の還元率を確認してください。",steps:["対象の<b>Kindle本15冊</b>を順に購入するだけ","<b>還元90%〜の本</b> × まとめ買い<b>最大15%還元</b>を組み合わせる","第3週の期限は<b>2026-12-31 23:59</b>まで（週ごとにエントリーが必要）"],period:"即日（購入手続きのみ）",memo:"対象のKindle本15冊の購入で、還元90%〜の本とまとめ買い最大15%還元を組み合わせる案件。実績最大で2,118円黒字。",rep:"参加・完了報告は8人。実績は kojiki_n が15冊24,912円→27,030ptで黒字2,118円、koeda_dpoint が2,063円黒字、akira_poikatsu が1,810円黒字。Rule 2スコア6点。",tags:[]},
 {n:"Audible（Amazon）",dq:"Audible",o:3.5,d:5.0,v:2.5,rec:3.0,voices:4,prov:false,price:"401円 黒字（1ヶ月で解約した場合）",amountSort:401,steps:["最初の3ヶ月は<b>月額99円</b>（通常1,500円）","<b>Amazonギフトカード500円分</b>が付く","<b>1ヶ月で解約すれば401円黒字</b>、3ヶ月満喫しても203円黒字（実践者の試算）"],period:"3ヶ月お試し（解約は1ヶ月目でも可）",memo:"最初の3ヶ月99円＋Amazonギフトカード500円分のキャンペーン。1ヶ月で解約すれば401円黒字、3ヶ月満喫しても203円黒字の試算。",rep:"声は4人（再入会の報告を含む）。最初の3ヶ月99円＋ギフトカード500円分のキャンペーンで、黒字のまま試せるという評価。",tags:[]},
 {n:"Mikke Live",dq:"Mikke Live",o:null,d:null,v:null,rec:3.0,voices:4,prov:false,price:"ハピタス版 最大1,248pt",amountSort:1248,steps:["ポイントインカム版：<b>60秒以上視聴・3日連続・7日連続ログイン</b>で567円（30日間）","ハピタス版：<b>1分視聴で即付与</b>、あと6日ログインで<b>1,248ポイント</b>","達成実績<b>742円</b>の報告あり（kokomi_poipoi）"],period:"7日間（連続ログイン系）",memo:"視聴と連続ログインで進める案件。ハピタス版は最大1,248pt、達成実績742円の報告あり。",rep:"声は4人。taiyoponta は「7日連続も即付き・激甘案件」と評価。総合・難易度・価値の星評価は未確認。",tags:["idle"]}
 ];
@@ -336,10 +336,11 @@ var OSLBL={
 };
 /* 絵文字の見出し（基準に合う案件だけ・最大2つ・優先順 🔥→⏰→💰→💤）
    🔥【激押し】記録あり：該当なし
-   ⏰期限が2026-12-25から7日以内（2027-01-01まで）：該当なし（Kindleの期限は2026-12-17で範囲外）
+   ⏰期限が2027-01-01まで：Kindle（第3週の期限2026-12-31）
    💰実績ベース金額10,000円以上：該当なし（全件10,000円未満）
    💤放置・ログイン中心：Mikke Live（連続ログイン系・「放置・ログイン向き」タグあり） */
 var EMOJI={
+  "Kindle本まとめ買いキャンペーン（Amazon）":["⏰"],
 "Mikke Live":["💤"]
 };
 /* 1日の目安時間（案件データに1日あたりの所要の記録がある案件だけ。それ以外は「時間未確認」）
