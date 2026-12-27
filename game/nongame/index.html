@@ -374,7 +374,7 @@ return '<button class="backbtn" id="dBack" type="button">← 一覧に戻る</bu
 +'<h2 class="dv-name">'+x.n+(emojiText(x)?' <span class="dv-emoji">'+emojiText(x)+'</span>':"")+'</h2>'
 +'<div class="bars">'
 +'<div class="bar-row"><span class="k">総合</span><span class="v">'+(x.o===null?"未確認":"☆"+x.o.toFixed(1))+'</span></div>'
-+'<div class="bar-row"><span class="k">難易度（☆が少ないほど簡単）</span><span class="v"><span class="stars">'+(x.d===null?"": "★".repeat(Math.floor(x.d)))+'</span> '+stars(x.d)+'</span></div>'
++'<div class="bar-row"><span class="k">難易度（☆が少ないほど簡単）</span><span class="v"><span class="stars">'+(x.d===null?"":stars(x.d).split("（")[0])+'</span>'+(x.d===null?"未確認":"（"+x.d+"）")+'</span></div>'
 +'<div class="bar-row"><span class="k">価値</span><span class="v">'+(x.v===null?"未確認":"☆"+x.v)+'</span></div>'
 +'<div class="bar-row"><span class="k">人数</span><span class="v">'+x.voices+'人</span></div>'
 +'<div class="bar-row"><span class="k">1日の目安時間</span><span class="v">'+(DAILY[x.n]?DAILY[x.n]:"時間未確認")+'</span></div>'
